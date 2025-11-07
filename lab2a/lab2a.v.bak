@@ -1,0 +1,102 @@
+module comparator (a,b,z);
+input [3:0] a,b;
+output reg z;
+
+always @(a,b)
+	if (a>b)
+	z = 1;
+	else z=0;
+	
+endmodule
+
+
+module circuitA (v,a)
+	case (v)
+	4'b1010:a=3'b000;
+	4'b1011:a=3'b001;
+	4'b1100:a=3'b010;
+	4'b1101:a=3'b011;
+	4'b1110:a=3'b100;
+	4'b1111:a=3'b101;
+	endcase
+	
+endmodule
+
+
+module circuitB (z, dis1);
+input z;
+output reg [6:0] dis1;
+always @(z)
+	case (z)
+	1'b0:dis1 =7'b1111111;
+	1'b1:dis1 =7'b1111001;
+	
+	endcase
+	
+endmodule
+
+
+module circuitB (z,dis1);
+
+input z;
+output reg [6:0] dis1;
+
+always@ (z)
+	case (z)
+	1'b0:dis1 =7'b1111111;
+	1'b1:dis1 =7'b1111001;
+	
+	endcase
+endmodule
+
+
+module decoder (m,dis);
+input [3:0]m;
+output reg [6:0] dis;
+
+always@(m)
+	case (m)
+	0:dis =7'b1000000;
+	1:dis =7'b1111001;
+	2:dis =7'b0100100;
+	3:dis =7'b0110000;
+	4:dis =7'b0011001;
+	5:dis =7'b0010010;
+	6:dis =7'b0000010;
+	7:dis =7'b1111000;
+	8:dis =7'b0000000;
+	9:dis =7'b0011000;
+	default : dis=7'b1111111;
+	endcase
+endmodule
+
+
+module mux21(w0,w1,s,f);
+input s,w0,w1;
+output f;
+assign f=s?w1:w0;
+
+endcase
+
+module lab2a (v,d1,d0);
+
+input [3:0]v;
+output [6:0]d1,d0;
+
+wire z;
+wire [3:0]m;
+wire [2:0]a;
+
+comparator (v,4'b1001,z);
+circuitA (v,a);
+circuitB (z,d1);
+
+mux21 w3 (v[3], 1'b0,z,m[3]);
+mux21 w2 (v[2], a[2],z,m[2]);
+mux21 w1 (v[1], a[1],z,m[1]);
+mux21 w0 (v[0], a[0],z,m[0]);
+
+decoder (m,d0);
+endmodule
+	
+	

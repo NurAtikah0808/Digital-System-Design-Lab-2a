@@ -1,0 +1,16 @@
+module circuitA (v, a);
+    input [3:0] v;
+    output reg [2:0] a;
+
+    always @(v, a)
+        case (v)
+            4'b0000: a = 3'b000;
+            4'b0001: a = 3'b001;
+            4'b0010: a = 3'b010;
+            4'b0011: a = 3'b011;
+            4'b0100: a = 3'b100;
+            4'b0101: a = 3'b101;
+            4'b0110: a = 3'b110;
+            4'b0111: a = 3'b111;
+        endcase
+endmodule

@@ -1,0 +1,10 @@
+module comparator (a, b, z);
+    input [3:0] a, b;
+    output reg z;
+
+    always @(a, b)
+        if (a > b)
+            z = 1;
+        else
+            z = 0;
+endmodule

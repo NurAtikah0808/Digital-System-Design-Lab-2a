@@ -1,0 +1,19 @@
+module decoder (m, dis);
+    input [3:0] m;
+    output reg [6:0] dis;
+
+    always @(m)
+        case (m)
+            0: dis = 7'b0000001;
+            1: dis = 7'b1001111;
+            2: dis = 7'b0010010;
+            3: dis = 7'b0000110;
+            4: dis = 7'b1001100;
+            5: dis = 7'b0100100;
+            6: dis = 7'b0100000;
+            7: dis = 7'b0001111;
+            8: dis = 7'b0000000;
+            9: dis = 7'b0000100;
+            default: dis = 7'b1111111;
+        endcase
+endmodule
